@@ -1,0 +1,225 @@
+[
+  {
+    "context": "VimControl && !menu",
+    "bindings": {
+      "n": "vim::Left",
+      "e": "vim::Down",
+      "u": "vim::Up",
+      "i": "vim::Right",
+      "h": "vim::NextWordEnd",
+      "m": "vim::MoveToNext",
+      "shift-m": "vim::MoveToPrev",
+      "shift-u": ["workspace::SendKeystrokes", "5 u"],
+      "shift-e": ["workspace::SendKeystrokes", "5 e"],
+      "shift-n": "vim::StartOfLine",
+      "shift-i": "vim::EndOfLine",
+      "shift-w": "vim::PreviousWordStart",
+      "l": "vim::Undo",
+      "shift-c": "vim::ChangeCase",
+      ";": "command_palette::Toggle",
+      // k = inner text object (原 i), a = around text object
+      "k": [
+        "vim::PushObject",
+        {
+          "around": false,
+        },
+      ],
+      "a": [
+        "vim::PushObject",
+        {
+          "around": true,
+        },
+      ],
+    },
+  },
+  {
+    "context": "vim_mode == normal && !menu",
+    "bindings": {
+      "k": "vim::InsertBefore",
+      "a": "vim::InsertAfter",
+      "shift-k": "vim::InsertFirstNonWhitespace",
+      "'": "vim::PushMark",
+      "ctrl-k": "pane::GoForward",
+      "tab": "editor::Indent",
+      "shift-tab": "editor::Outdent",
+      "q q": ["workspace::SendKeystrokes", ": n o h enter"],
+      "shift-s": "workspace::Save",
+      "shift-q": "pane::CloseActiveItem",
+      "shift-y": "editor::Copy",
+      "ctrl-/": "editor::ToggleComments",
+      "space n": "workspace::ActivatePaneLeft",
+      "space e": "workspace::ActivatePaneDown",
+      "space u": "workspace::ActivatePaneUp",
+      "space i": "workspace::ActivatePaneRight",
+      "space 1": ["pane::ActivateItem", 0],
+      "space 2": ["pane::ActivateItem", 1],
+      "space 3": ["pane::ActivateItem", 2],
+      "space 4": ["pane::ActivateItem", 3],
+      "space 5": ["pane::ActivateItem", 4],
+      "space 6": ["pane::ActivateItem", 5],
+      "space space": "pane::ActivateNextItem",
+      "space backspace": "pane::ActivatePrevItem",
+      "ctrl-w": "pane::CloseActiveItem",
+      "ctrl-f": "file_finder::Toggle",
+      "ctrl-g": "workspace::NewSearch",
+      "space f f": "file_finder::Toggle",
+      "space f b": "tab_switcher::Toggle",
+      "space g g": "diagnostics::Deploy",
+      "space s m": "file_finder::Toggle",
+      "space w": "editor::SelectAllMatches",
+      "g d": "editor::GoToDefinition",
+      "g r": "editor::FindAllReferences",
+      "g i": "editor::GoToImplementation",
+      "g h": "editor::Hover",
+      "space r n": "editor::Rename",
+      "space g e": "editor::GoToDiagnostic",
+      "ctrl-e": ["workspace::SendKeystrokes", "pagedown"],
+      "ctrl-u": ["workspace::SendKeystrokes", "pageup"],
+      "alt-e": "editor::GoToDiagnostic",
+      "alt-u": "editor::GoToPrevDiagnostic",
+      "alt-a": "editor::ToggleCodeActions",
+      "t t": "workspace::ToggleLeftDock",
+      "ctrl-t": "terminal_panel::ToggleFocus",
+      "space l g": "git_panel::ToggleFocus",
+      "m": "search::SelectNextMatch",
+      "M": "search::SelectPreviousMatch",
+      "space a": "editor::SelectAllMatches",
+      "space d": "editor::AddSelectionBelow",
+    },
+  },
+  {
+    "context": "vim_mode == visual && !menu",
+    "bindings": {
+      "n": "vim::Left",
+      "e": "vim::Down",
+      "u": "vim::Up",
+      "i": "vim::Right",
+      "shift-u": ["workspace::SendKeystrokes", "5 k"],
+      "shift-e": ["workspace::SendKeystrokes", "5 j"],
+      "shift-n": "vim::StartOfLine",
+      "shift-i": "vim::EndOfLine",
+      "h": "vim::NextWordEnd",
+      "shift-w": "vim::PreviousWordStart",
+      "tab": "editor::Indent",
+      "shift-tab": "editor::Outdent",
+      "shift-y": "editor::Copy",
+      "ctrl-/": "editor::ToggleComments",
+      // k = inner text object (原 i)
+      "k": [
+        "vim::PushObject",
+        {
+          "around": false,
+        },
+      ],
+      "a": [
+        "vim::PushObject",
+        {
+          "around": true,
+        },
+      ],
+    },
+  },
+  {
+    "context": "vim_mode == insert",
+    "bindings": {
+      "alt-h": "editor::ShowSignatureHelp",
+    },
+  },
+  {
+    "context": "Picker",
+    "bindings": {
+      "tab": "menu::SelectNext",
+      "shift-tab": "menu::SelectPrev",
+      "ctrl-e": "menu::SelectNext",
+      "ctrl-u": "menu::SelectPrev",
+    },
+  },
+  {
+    "context": "ProjectPanel && not_editing",
+    "bindings": {
+      "e": "menu::SelectNext",
+      "u": "menu::SelectPrev",
+      "r": "project_panel::Rename",
+      "a": "project_panel::NewFile",
+      "x": "project_panel::Cut",
+      "c": "project_panel::Copy",
+      "v": "project_panel::Paste",
+      "d": "project_panel::Delete",
+      "enter": "project_panel::Open",
+      "o": "project_panel::OpenPermanent",
+    },
+  },
+  {
+    "context": "Terminal",
+    "bindings": {
+      "ctrl-t": "workspace::ToggleBottomDock",
+    },
+  },
+  {
+    "context": "Dock",
+    "bindings": {
+      "ctrl-w n": "workspace::ActivatePaneLeft",
+      "ctrl-w e": "workspace::ActivatePaneDown",
+      "ctrl-w u": "workspace::ActivatePaneUp",
+      "ctrl-w i": "workspace::ActivatePaneRight",
+    },
+  },
+  {
+    "context": "Editor && (showing_code_actions || showing_completions)",
+    "bindings": {
+      "shift-tab": "editor::ContextMenuPrevious",
+      "tab": "editor::ContextMenuNext",
+    },
+  },
+  {
+    "context": "Editor && showing_completions",
+    "bindings": {
+      "tab": "menu::SelectNext",
+      "shift-tab": "menu::SelectPrev",
+      "enter": "menu::Confirm",
+      "escape": "menu::Cancel",
+    },
+  },
+  {
+    "context": "EmptyPane || SharedScreen",
+    "bindings": {
+      "space f": "file_finder::Toggle",
+      "ctrl-f": "file_finder::Toggle",
+    },
+  },
+  {
+    "context": "vim_mode == operator",
+    "bindings": {
+      "n": "vim::Left",
+      "e": "vim::Down",
+      "u": "vim::Up",
+      "i": "vim::Right",
+      "h": "vim::NextWordEnd",
+      "shift-n": "vim::StartOfLine",
+      "shift-i": "vim::EndOfLine",
+      "shift-w": "vim::PreviousWordStart",
+      // k = inner text object (原 i), a = around text object
+      "k": [
+        "vim::PushObject",
+        {
+          "around": false,
+        },
+      ],
+      "a": [
+        "vim::PushObject",
+        {
+          "around": true,
+        },
+      ],
+    },
+  },
+  {
+    "context": "Editor && edit_prediction",
+    "bindings": {
+      // 禁用 alt-l
+      "alt-l": null,
+      // 设置新的快捷键
+      "ctrl-q": "editor::AcceptEditPrediction",
+    },
+  },
+]

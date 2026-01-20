@@ -1,0 +1,50 @@
+// Zed settings.json - 配合 keymap.json 使用
+// 将相关内容添加到 ~\AppData\Roaming\Zed\settings.json (Windows)
+// 或通过 Zed 命令面板: "zed: open settings"
+{
+  // 🎮 启用 Vim 模式
+  "agent": {
+    "default_model": {
+      "provider": "avc",
+      "model": "gemini-3-pro-high",
+    },
+    "favorite_models": [],
+    "model_parameters": [],
+  },
+  "language_models": {
+    "openai_compatible": {
+      "avc": {
+        "api_url": "http://127.0.0.1:8045/v1",
+        "available_models": [
+          {
+            "name": "gemini-3-pro-high",
+            "max_tokens": 200000,
+            "max_output_tokens": 32000,
+            "max_completion_tokens": 200000,
+            "capabilities": {
+              "tools": true,
+              "images": false,
+              "parallel_tool_calls": false,
+              "prompt_cache_key": false,
+              "chat_completions": true,
+            },
+          },
+        ],
+      },
+    },
+  },
+  "vim_mode": true,
+  // 相对行号（Vim 用户习惯）
+  "relative_line_numbers": true,
+  // 光标闪烁
+  "cursor_blink": false,
+  // Vim 特定设置
+  "vim": {
+    // 使用系统剪贴板
+    "use_system_clipboard": "always",
+    // 使用多光标
+    "use_multiline_find": true,
+    // 使用智能大小写搜索
+    "use_smartcase_find": true,
+  },
+}
